@@ -1,0 +1,666 @@
+{
+  "name": "CivicFlow – Application Processing",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "civicflow-application",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -192,
+        -160
+      ],
+      "id": "3c3086db-a50b-43c1-a3ec-73a1011ee4db",
+      "name": "Webhook (Form submission)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8b266ab4-6152-4046-93ec-77fdd147f908",
+              "name": "full_name",
+              "value": "={{ $json.body.data.fields[0].value }}",
+              "type": "string"
+            },
+            {
+              "id": "aaea28ae-eb6c-4d77-9034-2000ce41da96",
+              "name": "email",
+              "value": "={{ $json.body.data.fields[1].value }}",
+              "type": "string"
+            },
+            {
+              "id": "fabcb962-759c-4a03-b43d-e7d9eb54231b",
+              "name": "postal_code",
+              "value": "={{ $json.body.data.fields[2].value }}",
+              "type": "string"
+            },
+            {
+              "id": "849213b0-fbde-4549-a267-767f3ed37163",
+              "name": "household_size",
+              "value": "={{ $json.body.data.fields[3].value }}",
+              "type": "number"
+            },
+            {
+              "id": "07bcc1ae-1c90-4d72-b1da-c158e783e49a",
+              "name": "number_of_children",
+              "value": "={{ $json.body.data.fields[4].value }}",
+              "type": "number"
+            },
+            {
+              "id": "5fb99c12-1fcd-4497-8239-abcc04bb7c4f",
+              "name": "employment_status",
+              "value": "={{ $json.body.data.fields.find(f => f.label === 'Employment status')?.options.find(o => o.id === $json.body.data.fields.find(f => f.label === 'Employment status')?.value?.[0])?.text ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "483a7e99-d849-4294-9b7b-c0b5409eddcd",
+              "name": "monthly_income",
+              "value": "={{ $json.body.data.fields[6].value }}",
+              "type": "number"
+            },
+            {
+              "id": "be0960ee-9820-4046-9316-eace9ad47051",
+              "name": "monthly_rent",
+              "value": "={{ $json.body.data.fields[7].value }}",
+              "type": "number"
+            },
+            {
+              "id": "fef7222e-012f-4937-ad96-644403a88a51",
+              "name": "rental_agreement",
+              "value": "={{ $json.body.data.fields[8].value }}",
+              "type": "array"
+            },
+            {
+              "id": "b61ca16a-7f19-4345-ae2d-d3ba003e5541",
+              "name": "proof_of_income",
+              "value": "={{ $json.body.data.fields[9].value }}",
+              "type": "array"
+            },
+            {
+              "id": "27af7c7c-ef65-4abf-a792-9e89fbf0c95d",
+              "name": "proof_of_rent_payments",
+              "value": "={{ $json.body.data.fields[10].value }}",
+              "type": "array"
+            },
+            {
+              "id": "865b378c-de29-44ef-aaec-efcbd74d11f0",
+              "name": "birth_certificates",
+              "value": "={{ $json.body.data.fields[11].value }}",
+              "type": "array"
+            },
+            {
+              "id": "77041820-b643-4988-b0f7-bf80c3d428cd",
+              "name": "employment_contract",
+              "value": "={{ $json.body.data.fields[12].value }}",
+              "type": "array"
+            },
+            {
+              "id": "b8191742-fe30-4e8d-ba7f-e31eba9e808f",
+              "name": "unemployment_statement",
+              "value": "={{ $json.body.data.fields[13].value }}",
+              "type": "array"
+            },
+            {
+              "id": "35e90dc3-2a4d-482a-b216-e2829347910d",
+              "name": "pension_statement",
+              "value": "={{ $json.body.data.fields[14].value }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        32,
+        -160
+      ],
+      "id": "c457e670-09ee-4931-b569-d453aabfdf48",
+      "name": "Edit Fields (Normalize Application Data)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a80ffa64-e452-44db-80d1-6f9fe5ed7095",
+              "leftValue": "={{ $('Webhook (Form submission)').item.json.body.data.fields[0].value }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "a0e93ffa-0ca8-42d3-822e-28647326d195",
+              "leftValue": "={{ $('Webhook (Form submission)').item.json.body.data.fields[1].value }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "02eb5a9c-aa50-46e5-bf20-8a9c59cd5392",
+              "leftValue": "={{ $('Webhook (Form submission)').item.json.body.data.fields[2].value }}",
+              "rightValue": "^\\d{5}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "d98090ea-e8aa-469f-aa5f-f0647d00b32e",
+              "leftValue": "={{ $('Webhook (Form submission)').item.json.body.data.fields[3].value }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "7115f771-6e11-49bc-a87d-a36832d04349",
+              "leftValue": "={{ $('Webhook (Form submission)').item.json.body.data.fields[4].value }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "6b996b25-6148-4906-9f1c-166dcaafd5ee",
+              "leftValue": "={{ $('Webhook (Form submission)').item.json.body.data.fields[4].value }}",
+              "rightValue": "={{ $('Webhook (Form submission)').item.json.body.data.fields[3].value }}",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            },
+            {
+              "id": "4193cdcc-b532-45e3-b1fb-3470548a3b37",
+              "leftValue": "={{ $('Webhook (Form submission)').item.json.body.data.fields[6].value }}",
+              "rightValue": 1300,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "a645dd42-4f00-4af6-963a-2098428fa344",
+              "leftValue": "={{ $('Webhook (Form submission)').item.json.body.data.fields[7].value }}",
+              "rightValue": 100,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        256,
+        -160
+      ],
+      "id": "29c350d6-bfaa-4306-9325-c71842932d03",
+      "name": "If (Validate Application Data)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ca2be8f5-5fd5-4b41-8edc-f3dfce8ddaff",
+              "leftValue": "={{ $json.rental_agreement }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b756a708-e43e-4836-b0c3-9f9d5ccbaf22",
+              "leftValue": "={{ $json.proof_of_income }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "dd0acb9e-4fa3-400d-8006-b8c40dc085fd",
+              "leftValue": "={{ $json.proof_of_rent_payments }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c7d0a526-b2fd-487d-835a-706e797850ae",
+              "leftValue": "={{ $json.number_of_children == 0 || ($json.birth_certificates?.length ?? 0) > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "0f95099c-6165-4c1c-83f2-e696414bfc01",
+              "leftValue": "={{ $json.employment_status !== 'Employed' || ($json.employment_contract?.length ?? 0) > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "366baf8c-a0ce-45a0-8381-407e94bcaeec",
+              "leftValue": "={{ $json.employment_status !== 'Unemployed' || ($json.unemployment_statement?.length ?? 0) > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "334dfd87-c732-4520-b4fa-950bdb04b7aa",
+              "leftValue": "={{ $json.employment_status !== 'Retired' || ($json.pension_statement?.length ?? 0) > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        480,
+        -256
+      ],
+      "id": "611c4641-3661-41cd-90d7-5fc66502d907",
+      "name": "If (Check Required Documents)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bbe72219-59b3-4978-901d-e63cd4839ef3",
+              "name": "application_id",
+              "value": "={{ 'CF-' + $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "e3618109-f5a1-4a36-95a6-3b58ac602d19",
+              "name": "status",
+              "value": "Ready for Review",
+              "type": "string"
+            },
+            {
+              "id": "42789e75-a229-445d-af5a-74beb442349c",
+              "name": "submitted_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        704,
+        -352
+      ],
+      "id": "e30d8b85-6e70-437d-9b28-aaeb9823190b",
+      "name": "Edit Fields (Create Complete Application)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "12f94604-19a2-4070-bf32-3215d0711813",
+              "name": "application_id",
+              "value": "={{ 'CF-' + $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "b7f70ec9-64d6-4dcb-8206-fd1009097a87",
+              "name": "status",
+              "value": "Missing Documents.",
+              "type": "string"
+            },
+            {
+              "id": "64bf6d5c-39b1-473e-88d0-5a277d41f016",
+              "name": "submitted_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        704,
+        -160
+      ],
+      "id": "1c12ebcc-16e2-49de-8b09-55c201b351b9",
+      "name": "Edit Fields (Create Incomplete Application)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "96939bf7-3483-405e-a598-e9c8438f6e92",
+              "name": "application_id",
+              "value": "={{ 'CF-' + $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "e500cfd1-9ca7-4ce8-baf6-a1250f9288f5",
+              "name": "status",
+              "value": "Invalid Data",
+              "type": "string"
+            },
+            {
+              "id": "a4a1d679-78ae-4aff-a475-9db72e7f9720",
+              "name": "submitted_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        704,
+        32
+      ],
+      "id": "fc22abf6-0eed-4433-9071-bcfa9ab64efa",
+      "name": "Edit Fields (Create Invalid Application)"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "application_id": "={{ $json.application_id }}",
+            "full_name": "={{ $json.full_name }}",
+            "email": "={{ $json.email }}",
+            "employment_status": "={{ $json.employment_status }}",
+            "monthly_income": "={{ $json.monthly_income }}",
+            "monthly_rent": "={{ $json.monthly_rent }}",
+            "status": "={{ $json.status }}",
+            "postal_code": "={{ $json.postal_code }}",
+            "household_size": "={{ $json.household_size }}",
+            "submitted_at": "={{ $json.submitted_at }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "application_id",
+              "displayName": "application_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "employment_status",
+              "displayName": "employment_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "monthly_income",
+              "displayName": "monthly_income",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "monthly_rent",
+              "displayName": "monthly_rent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "submitted_at",
+              "displayName": "submitted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "postal_code",
+              "displayName": "postal_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "household_size",
+              "displayName": "household_size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        928,
+        -160
+      ],
+      "id": "8ffd7c17-dd93-4018-b0f5-0cdd03cb09b8",
+      "name": "Insert row"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook (Form submission)": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields (Normalize Application Data)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields (Normalize Application Data)": {
+      "main": [
+        [
+          {
+            "node": "If (Validate Application Data)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If (Validate Application Data)": {
+      "main": [
+        [
+          {
+            "node": "If (Check Required Documents)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields (Create Invalid Application)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If (Check Required Documents)": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields (Create Complete Application)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields (Create Incomplete Application)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields (Create Complete Application)": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields (Create Incomplete Application)": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields (Create Invalid Application)": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
